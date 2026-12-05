@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+:root {
+  --qruchi-primary: #0B4D2E;
+  --qruchi-primary-dark: #062D1C;
+  --qruchi-primary-hover: #083D24;
+  --qruchi-accent: #FF9500;
+  --qruchi-bg: #FAF6EF;
+  --qruchi-surface-secondary: #E5EFE7;
+  --qruchi-surface-accent: #FFF0D6;
+  --qruchi-text-primary: #18221C;
+  --qruchi-text-secondary: #68746C;
+  --qruchi-border: #E2E5DF;
+  --qruchi-card: #FFFFFF;
+  --qruchi-nav: #FAF6EF;
+  --qruchi-input: #FFFFFF;
+  --qruchi-price: #0B4D2E;
+  --qruchi-badge-accent-text: #8C4E00;
+  --qruchi-shadow: 0 2px 8px rgba(6, 45, 28, 0.05);
+  --qruchi-shadow-hover: 0 6px 18px rgba(6, 45, 28, 0.08);
+  --qruchi-success: #218653;
+  --qruchi-warning: #D97706;
+  --qruchi-error: #DC3545;
+  --qruchi-info: #2563EB;
+}
+
+[data-theme="dark"] {
+  --qruchi-primary: #157347;
+  --qruchi-primary-dark: #062D1C;
+  --qruchi-primary-hover: #1A8754;
+  --qruchi-accent: #FF9500;
+  --qruchi-bg: #10271D;
+  --qruchi-surface-secondary: #163325;
+  --qruchi-surface-accent: #382811;
+  --qruchi-text-primary: #FAF6EF;
+  --qruchi-text-secondary: #B8C9BD;
+  --qruchi-border: #264938;
+  --qruchi-card: #1C382A;
+  --qruchi-nav: #062D1C;
+  --qruchi-input: #163325;
+  --qruchi-price: #6EE7A8;
+  --qruchi-badge-accent-text: #FFB84D;
+  --qruchi-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --qruchi-shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+@theme inline {
+  --color-background: var(--qruchi-bg);
+  --color-foreground: var(--qruchi-text-primary);
+  --font-sans: var(--font-jakarta), var(--font-hind-siliguri), system-ui, sans-serif;
+  --font-bengali: var(--font-hind-siliguri), var(--font-jakarta), sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--qruchi-bg);
+  color: var(--qruchi-text-primary);
+  font-family: var(--font-jakarta), var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
+  transition: background-color 220ms ease, color 220ms ease;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-bengali {
+  font-family: var(--font-hind-siliguri), var(--font-jakarta), sans-serif;
+  line-height: 1.5;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--qruchi-accent);
+  outline-offset: 2px;
+}
+
+/* QRUCHI Gooey Blob Button System
+   Default: Forest Green (#0B4D2E) or Soft Sage (#E5EFE7)
+   Hover / Active: Logo Saffron Yellow (#FF9500) gooey blobs rise smoothly
+   Uses solid parent background + overflow:hidden clipping (no border gap/hairline) */
+@layer components {
+  .blob-btn {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    transition:
+      color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.35s ease,
+      transform 0.12s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .blob-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .blob-btn--primary {
+    background-color: var(--qruchi-primary);
+    color: #ffffff;
+  }
+
+  .blob-btn--selected {
+    background-color: var(--qruchi-primary);
+    color: #ffffff;
+  }
+
+  .blob-btn--secondary {
+    background-color: var(--qruchi-surface-secondary);
+    color: var(--qruchi-text-primary);
+    box-shadow: inset 0 0 0 1px rgba(24, 34, 28, 0.08);
+  }
+
+  [data-theme="dark"] .blob-btn--secondary {
+    box-shadow: inset 0 0 0 1px rgba(250, 246, 239, 0.1);
+  }
+
+  .blob-btn--card {
+    background-color: var(--qruchi-card);
+    color: var(--qruchi-text-primary);
+    box-shadow: inset 0 0 0 1px var(--qruchi-border);
+  }
+
+  .blob-btn:active:not(:disabled),
+  .blob-btn[data-blob-active="true"]:not(:disabled) {
+    color: #062D1C;
+    box-shadow: 0 4px 14px rgba(255, 149, 0, 0.26);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .blob-btn:hover:not(:disabled) {
+      color: #062D1C;
+      box-shadow: 0 4px 14px rgba(255, 149, 0, 0.26);
+    }
+  }
+
+  .blob-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .blob-btn__content {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+    width: 100%;
+    line-height: 1.25;
+  }
+
+  .blob-btn__inner {
+    position: absolute;
+    inset: -4px;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .blob-btn__blobs {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: url('#qruchi-goo');
+  }
+
+  .blob-btn__blob {
+    position: absolute;
+    top: 0;
+    width: 38%;
+    height: 115%;
+    background: #FF9500;
+    border-radius: 100%;
+    transform: translate3d(0, 160%, 0) scale(1.7);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @supports (filter: url('#qruchi-goo')) {
+    .blob-btn__blob {
+      transform: translate3d(0, 160%, 0) scale(1.55);
+    }
+  }
+
+  .blob-btn__blob:nth-child(1) {
+    left: -8%;
+    transition-delay: 0s;
+  }
+  .blob-btn__blob:nth-child(2) {
+    left: 20%;
+    transition-delay: 0.05s;
+  }
+  .blob-btn__blob:nth-child(3) {
+    left: 48%;
+    transition-delay: 0.10s;
+  }
+  .blob-btn__blob:nth-child(4) {
+    left: 74%;
+    transition-delay: 0.15s;
+  }
+
+  .blob-btn:active:not(:disabled) .blob-btn__blob,
+  .blob-btn[data-blob-active="true"]:not(:disabled) .blob-btn__blob {
+    transform: translate3d(0, -5%, 0) scale(1.7);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .blob-btn:hover:not(:disabled) .blob-btn__blob {
+      transform: translate3d(0, -5%, 0) scale(1.7);
+    }
+  }
+
+  @supports (filter: url('#qruchi-goo')) {
+    .blob-btn:active:not(:disabled) .blob-btn__blob,
+    .blob-btn[data-blob-active="true"]:not(:disabled) .blob-btn__blob {
+      transform: translate3d(0, -5%, 0) scale(1.55);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .blob-btn:hover:not(:disabled) .blob-btn__blob {
+        transform: translate3d(0, -5%, 0) scale(1.55);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-btn__blob {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #18221C !important;
+  }
+}
